@@ -15,6 +15,13 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
 }
+ /* body {
+  font-family: 'Poppins', sans-serif;
+  background: #eee7fb;
+  color: #21173b;
+  min-height: 100vh;
+  overflow-x: hidden;
+} */
 
 /* =========================================
    LANDING PAGE
@@ -1793,4 +1800,117 @@ footer {
     flex-direction: column;
     gap: 25px;
   }
+}
+
+/* PROFILE PAGE */
+.profile-card {
+    max-width: 100%;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #8355ed;
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.profile-header h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: #756982;
+    overflow-wrap: anywhere;
+}
+
+.profile-divider {
+    height: 1px;
+    background: #eee8f7;
+    margin: 24px 0;
+}
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-fields input,
+.profile-fields select {
+    width: 100%;
+    min-width: 0;
+}
+
+.profile-fields input:disabled,
+.profile-fields select:disabled {
+    opacity: 1;
+    color: #21173b;
+    cursor: default;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.profile-primary-btn,
+.profile-cancel-btn {
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-primary-btn {
+    background: #8355ed;
+    color: white;
+    box-shadow: 0 4px 0 #7042d5;
+}
+
+.profile-cancel-btn {
+    background: #f1edf5;
+    color: #625878;
+}
+
+.profile-primary-btn:hover,
+.profile-cancel-btn:hover {
+    filter: brightness(0.97);
+}
+
+@media (max-width: 600px) {
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header h2 {
+        font-size: 19px;
+    }
+}
+
+/* Profile page sidebar fix */
+.dashboard-page .dashboard-layout {
+    display: block;
+}
+
+.dashboard-page .sidebar {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    z-index: 1000;
 }

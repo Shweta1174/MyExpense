@@ -1,12 +1,23 @@
 const express = require("express");
-const { signup, login } = require("../controllers/authController");
+//const { signup, login } = require("../controllers/authController");
 const authMiddleware = require("../middleware/authMiddleware");
+const {
+    signup,
+    login,
+    getProfile,
+    updateProfile
+} = require("../controllers/authController");
+
 
 const router = express.Router();
 
 router.post("/signup", signup);
 
 router.post("/login", login);
+
+router.get("/profile", authMiddleware, getProfile);
+
+router.put("/profile", authMiddleware, updateProfile);
 
 router.get("/protected", authMiddleware, (req, res) => {
     res.json({

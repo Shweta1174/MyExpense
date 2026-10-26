@@ -108,7 +108,68 @@ const login = async (req, res) => {
     }
 };
 
+const getProfile = async (req, res) => {
+    try {
+        const [users] = await db.query(
+            "SELECT user_id, name, email FROM users WHERE user_id = ?",
+            [req.user.user_id]
+        );
+
+        if (users.length === 0) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json({ user: users[0] });
+    } catch (error) {
+        console.error("Get profile error:", error.message);
+        res.status(500).json({ message: "Server error" });
+    }
+};
+
+const updateProfile = async (req, res) => {
+    try {
+        const { name, email } = req.body;
+
+        if (!name?.trim() || !email?.trim()) {
+            return res.status(400).json({
+                message: "Name and email are required"
+            });
+        }
+
+        const [existingUsers] = await db.query(
+            "SELECT user_id FROM users WHERE email = ? AND user_id != ?",
+            [email.trim(), req.user.user_id]
+        );
+
+        if (existingUsers.length > 0) {
+            return res.status(409).json({
+                message: "Email is already used by another account"
+            });
+        }
+
+        await db.query(
+            "UPDATE users SET name = ?, email = ? WHERE user_id = ?",
+            [name.trim(), email.trim(), req.user.user_id]
+        );
+
+        res.json({
+            message: "Profile updated successfully",
+            user: {
+                user_id: req.user.user_id,
+                name: name.trim(),
+                email: email.trim()
+            }
+        });
+    } catch (error) {
+        console.error("Update profile error:", error.message);
+        res.status(500).json({ message: "Server error" });
+    }
+};
 module.exports = {
     signup,
-    login
+    login,
+    getProfile,
+    updateProfile
 };
