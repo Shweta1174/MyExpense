@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics - MyExpense</title>
+    <!--<title>TEST ANALYTICS</title>-->
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/analytics.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">₹</div>
+                <span>MyExpense</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span>🏠</span>
+                    Overview
+                </a>
+
+                <a href="dashboard.html" class="nav-item">
+                    <span>💳</span>
+                    Expenses
+                </a>
+
+                <a href="analytics.html" class="nav-item active">
+                    <span>📊</span>
+                    Analytics
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>👤</span>
+                    Profile
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span>⚙️</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- TOP BAR -->
+            <header class="dashboard-topbar">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>MyExpense</span>
+                </div>
+
+                <div class="topbar-user">
+
+                    <div class="user-avatar">
+                        👤
+                    </div>
+
+                    <div class="user-details">
+                        <strong id="userName">User</strong>
+                        <span>Personal account</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE HEADER -->
+            <section class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-label">
+                        Understand your money ✨
+                    </span>
+
+                    <h1>
+                        Your Analytics 📊
+                    </h1>
+
+                    <p>
+                        Get a clear picture of where your money goes.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS SUMMARY -->
+            <section class="summary-grid">
+
+                <div class="summary-card total-card">
+
+                    <div class="summary-card-top">
+                        <span>Total Spending</span>
+                        <div class="summary-icon">💰</div>
+                    </div>
+
+                    <h2 id="analyticsTotal">
+                        ₹0
+                    </h2>
+
+                    <p>
+                        All recorded expenses
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card count-card">
+
+                    <div class="summary-card-top">
+                        <span>Total Transactions</span>
+                        <div class="summary-icon">📋</div>
+                    </div>
+
+                    <h2 id="analyticsCount">
+                        0
+                    </h2>
+
+                    <p>
+                        Expenses recorded
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card cloud-card">
+
+                    <div class="summary-card-top">
+                        <span>Average Expense</span>
+                        <div class="summary-icon">📈</div>
+                    </div>
+
+                    <h2 id="analyticsAverage">
+                        ₹0
+                    </h2>
+
+                    <p>
+                        Average per transaction
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- CATEGORY CHART -->
+            <section class="analytics-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            Spending breakdown
+                        </span>
+
+                        <h2>
+                            Spending by Category 🍩
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="chart-container doughnut-container">
+
+                        <canvas id="categoryChart"></canvas>
+
+                    </div>
+
+                    <div id="categorySummary" class="category-summary"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MONTHLY CHART -->
+            <section class="analytics-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            Monthly overview
+                        </span>
+
+                        <h2>
+                            Monthly Spending 📅
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="chart-container">
+
+                        <canvas id="monthlyChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGE -->
+            <p id="analyticsMessage" class="expense-message"></p>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav">
+
+        <a href="dashboard.html" class="mobile-nav-item">
+            🏠
+            <span>Home</span>
+        </a>
+
+        <a href="dashboard.html" class="mobile-nav-item">
+            💳
+            <span>Expenses</span>
+        </a>
+
+        <a href="analytics.html" class="mobile-nav-item active">
+            📊
+            <span>Analytics</span>
+        </a>
+
+        <a href="#" class="mobile-nav-item">
+            👤
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

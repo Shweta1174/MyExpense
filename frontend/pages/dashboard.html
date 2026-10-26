@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyExpense Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">₹</div>
+                <span>MyExpense</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-item active" id="overviewNav">
+                    <span>🏠</span>
+                    Overview
+                </a>
+
+                <a href="#" class="nav-item" id="expensesNav">
+                    <span>💳</span>
+                    Expenses
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span>📊</span>
+                    Analytics
+                </a>
+
+                <a href="#" class="nav-item" id="profileNav">
+                    <span>👤</span>
+                    Profile
+                </a>
+
+                <a href="#" class="nav-item" id="settingsNav">
+                    <span>⚙️</span>
+                    Settings
+                </a>
+
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+        <main class="dashboard-main">
+
+            <!-- Top Bar -->
+            <header class="dashboard-topbar">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">₹</div>
+                    <span>MyExpense</span>
+                </div>
+
+                <div class="topbar-user">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <strong id="userName">User</strong>
+                        <span>Personal account</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Overview Section -->
+            <div id="overviewView" class="dashboard-view">
+
+                <!-- Welcome -->
+                <section id="welcomeSection" class="welcome-section">
+                    <div>
+                        <span class="welcome-label">Your personal finance space ✨</span>
+                        <h1>
+                            <span id="greetingText">Good morning,</span>
+                            <span id="welcomeName"></span>! 👋
+                        </h1>
+                        <p>Here's a quick look at your expenses.</p>
+                    </div>
+                </section>
+
+                <!-- Summary Cards -->
+                <section id="summarySection" class="summary-grid">
+
+                    <div class="summary-card total-card">
+                        <div class="summary-card-top">
+                            <span>Total Expenses</span>
+                            <div class="summary-icon">💰</div>
+                        </div>
+                        <h2 id="totalExpenses">₹0</h2>
+                        <p>All recorded expenses</p>
+                    </div>
+
+                    <div class="summary-card count-card">
+                        <div class="summary-card-top">
+                            <span>Number of Expenses</span>
+                            <div class="summary-icon">📋</div>
+                        </div>
+                        <h2 id="expenseCount">0</h2>
+                        <p>Transactions recorded</p>
+                    </div>
+
+                    <div class="summary-card cloud-card">
+                        <div class="summary-card-top">
+                            <span>Cloud Status</span>
+                            <div class="summary-icon">☁️</div>
+                        </div>
+                        <h2>Connected</h2>
+                        <p>Your data is securely managed</p>
+                    </div>
+
+                </section>
+
+                <!-- Recent Transactions -->
+                <section id="recentTransactionsSection" class="history-section">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-label">Your activity</span>
+                            <h2>Recent Transactions</h2>
+                            <p>Your latest 2 expenses</p>
+                        </div>
+                        <a href="#" id="viewAllExpenses">View all expenses →</a>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="expenses-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Payment Mode</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsList">
+                                <tr>
+                                    <td colspan="5">Loading recent transactions...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Expenses View Section -->
+            <div id="expensesView" class="dashboard-view" hidden>
+
+                <div class="expenses-layout">
+
+                    <!-- Add Expense -->
+                    <section id="expenseSection" class="expense-section">
+
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-label">Quick action</span>
+                                <h2>Add Expense 💸</h2>
+                            </div>
+                        </div>
+
+                        <form id="expenseForm" class="expense-form">
+
+                            <div class="form-group">
+                                <label for="receipt">Receipt</label>
+                                <input type="file" id="receipt" name="receipt" accept="image/*,.pdf">
+                                <small>Upload a receipt image or PDF</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" placeholder="₹ 0.00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Food">🍔 Food</option>
+                                    <option value="Transport">🚕 Transport</option>
+                                    <option value="Shopping">🛍️ Shopping</option>
+                                    <option value="Rent">🏠 Rent</option>
+                                    <option value="Bills">💡 Bills</option>
+                                    <option value="Education">🎓 Education</option>
+                                    <option value="Healthcare">🏥 Healthcare</option>
+                                    <option value="Entertainment">🎬 Entertainment</option>
+                                    <option value="Subscription">📱 Subscription</option>
+                                    <option value="Other">📦 Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <input type="text" id="description" placeholder="What did you spend on?">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="payment_method">Payment Method</label>
+                                <select id="payment_method">
+                                    <option value="">Select Method</option>
+                                    <option value="Cash">💵 Cash</option>
+                                    <option value="UPI">📱 UPI</option>
+                                    <option value="Card">💳 Card</option>
+                                    <option value="Net Banking">🏦 Net Banking</option>
+                                </select>
+                            </div>
+
+                            <div class="form-action">
+                                <button type="submit">+ Add Expense</button>
+                            </div>
+
+                        </form>
+
+                        <p id="expenseMessage" class="expense-message"></p>
+
+                    </section>
+
+                    <!-- Expense History -->
+                    <section id="historySection" class="history-section">
+
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-label">Your activity</span>
+                                <h2>Recent Expenses 📋</h2>
+                            </div>
+                        </div>
+
+                        <!-- Search & Filters -->
+                        <div class="expense-filters">
+
+                            <div class="search-box">
+                                <span>🔍</span>
+                                <input type="text" id="searchExpense" placeholder="Search expenses...">
+                            </div>
+
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="Food">🍔 Food</option>
+                                <option value="Transport">🚕 Transport</option>
+                                <option value="Shopping">🛍️ Shopping</option>
+                                <option value="Rent">🏠 Rent</option>
+                                <option value="Bills">💡 Bills</option>
+                                <option value="Education">🎓 Education</option>
+                                <option value="Healthcare">🏥 Healthcare</option>
+                                <option value="Entertainment">🎬 Entertainment</option>
+                                <option value="Subscription">📱 Subscription</option>
+                                <option value="Other">📦 Other</option>
+                            </select>
+
+                            <select id="dateFilter">
+                                <option value="all">All Time</option>
+                                <option value="thisMonth">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                            </select>
+
+                            <select id="sortFilter">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="highest">Highest Amount</option>
+                                <option value="lowest">Lowest Amount</option>
+                            </select>
+
+                        </div>
+
+                        <div id="expenseList" class="expense-list">
+                            Loading expenses...
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active">
+            🏠
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            💳
+            <span>Expenses</span>
+        </a>
+        <a href="analytics.html" class="mobile-nav-item">
+            📊
+            <span>Analytics</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            👤
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>
