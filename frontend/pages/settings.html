@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyExpense | Settings</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/settings.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <span class="brand-icon">₹</span>
+                <span>MyExpense</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">🏡 Overview</a>
+                <a href="dashboard.html#expenses" class="nav-item">💳 Expenses</a>
+                <a href="analytics.html" class="nav-item">📊 Analytics</a>
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="settings.html" class="nav-item active" aria-current="page">⚙️ Settings</a>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+           
+<header class="topbar settings-topbar">
+    <div class="settings-page-title">
+        <h1>Settings</h1>
+        <p>Manage your application preferences</p>
+    </div>
+
+    <div class="topbar-user">
+        <div class="user-avatar">👤</div>
+
+        <div class="user-details">
+            <strong id="settingsUserName">User</strong>
+            <span>Account Settings</span>
+        </div>
+    </div>
+</header>
+
+
+            <!-- ACCOUNT SETTINGS -->
+            <section class="settings-section">
+                <div class="settings-heading">
+                    <h2>Account Settings</h2>
+                    <p>Manage your personal account information.</p>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-item">
+                        <div>
+                            <h3>Profile Information</h3>
+                            <p>Update your name and email address.</p>
+                        </div>
+                        <a href="profile.html" class="settings-link">
+                            Edit Profile →
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINANCIAL PREFERENCES -->
+            <section class="settings-section">
+                <div class="settings-heading">
+                    <h2>Financial Preferences</h2>
+                    <p>Customize how your expenses are displayed.</p>
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Default Currency</h3>
+                            <p>Choose your preferred currency.</p>
+                        </div>
+
+                        <select id="settingsCurrency">
+                            <option value="INR">INR — Indian Rupee (₹)</option>
+                            <option value="USD">USD — US Dollar ($)</option>
+                            <option value="EUR">EUR — Euro (€)</option>
+                            <option value="GBP">GBP — British Pound (£)</option>
+                            <option value="AED">AED — UAE Dirham</option>
+                            <option value="JPY">JPY — Japanese Yen (¥)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-item">
+                        <div>
+                            <h3>Account Type</h3>
+                            <p>Select your account category.</p>
+                        </div>
+
+                        <select id="settingsAccountType">
+                            <option value="Personal">Personal</option>
+                            <option value="Student">Student</option>
+                            <option value="Professional">Professional</option>
+                            <option value="Family">Family</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="saveSettingsBtn" class="profile-primary-btn">
+                        Save Preferences
+                    </button>
+
+                    <p id="settingsMessage"></p>
+
+                </div>
+            </section>
+
+            <!-- SECURITY -->
+            <section class="settings-section">
+                <div class="settings-heading">
+                    <h2>Security</h2>
+                    <p>Keep your account protected.</p>
+                </div>
+
+                
+<div class="settings-card">
+    <div class="settings-item">
+        <div>
+            <h3>Account Authentication</h3>
+            <p>
+                MyExpense uses secure login authentication
+                and JWT-based access protection.
+            </p>
+        </div>
+
+        <span class="settings-status">
+            Protected 🔒
+        </span>
+    </div>
+
+    <p class="settings-security-note">
+        Your account is protected through authenticated access.
+        Always keep your login credentials private.
+    </p>
+</div>
+
+
+            <!-- ABOUT -->
+            <section class="settings-section">
+                <div class="settings-heading">
+                    <h2>About MyExpense</h2>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-item">
+                        <div>
+                            <h3>MyExpense</h3>
+                            <p>Cloud-Based Personal Expense Tracker</p>
+                        </div>
+                        <span class="settings-status">Version 1.0</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1914,3 +1914,219 @@ footer {
     opacity: 1;
     z-index: 1000;
 }
+
+/* Settings page layout fix */
+.dashboard-page .main-content {
+    margin-left: 245px;
+    width: calc(100% - 245px);
+    min-height: 100vh;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.dashboard-page .settings-section {
+    margin-bottom: 28px;
+}
+
+.dashboard-page .settings-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    margin-top: 16px;
+}
+
+/* =====================================
+   MYEXPENSE SETTINGS PAGE
+===================================== */
+
+.settings-section {
+    margin-bottom: 32px;
+}
+
+.settings-heading {
+    margin-bottom: 16px;
+}
+
+.settings-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #201443;
+    margin-bottom: 6px;
+}
+
+.settings-heading p {
+    color: #756b8c;
+    font-size: 14px;
+}
+
+.settings-card {
+    background: #ffffff;
+    border: 1px solid #eee8fa;
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: 0 5px 20px rgba(65, 37, 110, 0.04);
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0ebf7;
+}
+
+.settings-item:first-child {
+    padding-top: 0;
+}
+
+.settings-item:last-of-type {
+    border-bottom: none;
+}
+
+.settings-item h3 {
+    font-size: 16px;
+    color: #251747;
+    margin-bottom: 6px;
+}
+
+.settings-item p {
+    font-size: 13px;
+    color: #817791;
+}
+
+.settings-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #f1eaff;
+    color: #7546d9;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.settings-link:hover {
+    background: #8355ed;
+    color: #ffffff;
+}
+
+.settings-item select {
+    min-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid #e4d9f5;
+    border-radius: 10px;
+    background: #faf8ff;
+    color: #30204f;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.settings-item select:focus {
+    border-color: #8355ed;
+    box-shadow: 0 0 0 3px rgba(131, 85, 237, 0.12);
+}
+
+.settings-status {
+    color: #7150bd;
+    background: #f2edff;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#saveSettingsBtn {
+    margin-top: 20px;
+}
+
+#settingsMessage {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #6844bd;
+}
+
+/* Settings header */
+
+.settings-section .settings-heading:first-child {
+    margin-top: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .dashboard-page .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .settings-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .settings-item select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* SETTINGS HEADER CLEANUP */
+
+.settings-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.settings-page-title h1 {
+    font-size: 30px;
+    color: #211541;
+    margin: 0 0 7px;
+}
+
+.settings-page-title p {
+    color: #786d8d;
+    font-size: 14px;
+    margin: 0;
+}
+
+.settings-topbar .topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-section {
+    margin-bottom: 32px;
+}
+
+.settings-heading {
+    margin-bottom: 16px;
+}
+
+.settings-heading h2 {
+    margin: 0 0 7px;
+    font-size: 22px;
+}
+
+.settings-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
