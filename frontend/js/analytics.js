@@ -11,7 +11,7 @@ if (!token) {
 
 async function loadAnalyticsUser() {
     const userNameElement = document.getElementById("userName");
-
+    const accountTypeElement = document.getElementById("userAccountType");  
     if (!userNameElement) return;
 
     try {
@@ -38,6 +38,17 @@ async function loadAnalyticsUser() {
         const data = await response.json();
         const user = data.user;
 
+        // Display updated user name
+        userNameElement.textContent = user.name;
+
+// Display account type
+    if (accountTypeElement) {
+    accountTypeElement.textContent =
+        user.account_type || "Personal account";
+}
+
+// Sync user information
+    localStorage.setItem("user", JSON.stringify(user));
         userNameElement.textContent = user.name;
 
         // Keep the saved user information in sync.
@@ -513,4 +524,18 @@ if (logoutButton) {
 // START ANALYTICS
 // =====================================================
 
-loadAnalytics();
+//loadAnalytics();
+
+// Load logged-in user's profile
+//loadAnalyticsUser();
+
+// Load analytics dashboard
+//loadAnalytics();
+
+// Start Analytics after the page is ready
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("Analytics page loaded!");
+
+    loadAnalyticsUser();
+    loadAnalytics();
+});
