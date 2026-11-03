@@ -41,21 +41,28 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
    
+// function setEditing(editing) {
+//     nameInput.disabled = !editing;
+//     emailInput.disabled = !editing;
+
+//     const accountType = document.getElementById("accountType");
+//     const currency = document.getElementById("currency");
+
+//     if (accountType) accountType.disabled = !editing;
+//     if (currency) currency.disabled = !editing;
+
+//     editBtn.hidden = editing;
+//     saveBtn.hidden = !editing;
+//     cancelBtn.hidden = !editing;
+// }
 function setEditing(editing) {
     nameInput.disabled = !editing;
     emailInput.disabled = !editing;
-
-    const accountType = document.getElementById("accountType");
-    const currency = document.getElementById("currency");
-
-    if (accountType) accountType.disabled = !editing;
-    if (currency) currency.disabled = !editing;
 
     editBtn.hidden = editing;
     saveBtn.hidden = !editing;
     cancelBtn.hidden = !editing;
 }
-
 
     async function loadProfile() {
         try {
