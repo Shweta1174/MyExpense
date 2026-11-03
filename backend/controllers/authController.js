@@ -167,9 +167,85 @@ const updateProfile = async (req, res) => {
         res.status(500).json({ message: "Server error" });
     }
 };
+
+// =====================================
+// GET USER SETTINGS
+// =====================================
+
+const getSettings = async (req, res) => {
+    try {
+        const [users] = await db.query(
+            "SELECT currency, account_type FROM users WHERE user_id = ?",
+            [req.user.user_id]
+        );
+
+        if (users.length === 0) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json({ settings: users[0] });
+
+    } catch (error) {
+        console.error("Get settings error:", error.message);
+        res.status(500).json({
+            message: "Unable to load settings"
+        });
+    }
+};
+
+
+// =====================================
+// UPDATE USER SETTINGS
+// =====================================
+
+const updateSettings = async (req, res) => {
+    try {
+        const { currency, account_type } = req.body;
+
+        const allowedCurrencies = [
+            "INR", "USD", "EUR", "GBP", "AED", "JPY"
+        ];
+
+        const allowedAccountTypes = [
+            "Personal", "Student", "Professional", "Family"
+        ];
+
+        if (
+            !allowedCurrencies.includes(currency) ||
+            !allowedAccountTypes.includes(account_type)
+        ) {
+            return res.status(400).json({
+                message: "Invalid currency or account type"
+            });
+        }
+
+        await db.query(
+            `UPDATE users
+             SET currency = ?, account_type = ?
+             WHERE user_id = ?`,
+            [currency, account_type, req.user.user_id]
+        );
+
+        res.json({
+            message: "Preferences saved successfully",
+            settings: { currency, account_type }
+        });
+
+    } catch (error) {
+        console.error("Update settings error:", error.message);
+        res.status(500).json({
+            message: "Unable to update settings"
+        });
+    }
+};
+
 module.exports = {
     signup,
     login,
     getProfile,
-    updateProfile
+    updateProfile,
+    getSettings,
+    updateSettings
 };

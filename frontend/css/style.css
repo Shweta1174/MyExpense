@@ -2129,4 +2129,32 @@ footer {
     margin: 0;
     font-size: 14px;
 }
+/* Settings section spacing correction */
 
+.settings-section {
+    margin-top: 28px;
+    margin-bottom: 32px;
+}
+
+.settings-section + .settings-section {
+    margin-top: 32px;
+}
+
+.settings-heading {
+    margin-bottom: 18px;
+}
+
+.settings-card {
+    margin-top: 0;
+}
+/* Hide number input spinner arrows */
+#amount::-webkit-inner-spin-button,
+#amount::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#amount {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}

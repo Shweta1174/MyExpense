@@ -136,7 +136,44 @@ function applyFilters() {
 
     displayExpenses(filteredExpenses, false);
 }
+// =========================================
+// CURRENCY PREFERENCE
+// =========================================
 
+let selectedCurrency = "INR";
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: selectedCurrency
+    }).format(Number(amount) || 0);
+}
+
+async function loadCurrencyPreference() {
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/settings", {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            console.error("Unable to load currency preference");
+            return;
+        }
+
+        const data = await response.json();
+
+        selectedCurrency =
+            data.currency ||
+            data.settings?.currency ||
+            "INR";
+
+    } catch (error) {
+        console.error("Currency preference error:", error);
+    }
+}
 // =========================================
 // EDIT STATE
 // =========================================
@@ -168,6 +205,8 @@ const categoryIcons = {
 // =========================================
 
 async function loadExpenses() {
+
+    await loadCurrencyPreference();
 
     try {
         const response = await fetch("http://localhost:5000/api/expenses", {
@@ -242,8 +281,8 @@ function displayExpenses(expenses, updateSummary = true) {
         if (updateSummary) {
             const totalElement = document.getElementById("totalExpenses");
             const countElement = document.getElementById("expenseCount");
-
-            if (totalElement) totalElement.textContent = "₹0.00";
+            if (totalElement) totalElement.textContent = formatCurrency(0);
+            //if (totalElement) totalElement.textContent = "₹0.00";
             if (countElement) countElement.textContent = "0";
         }
 
@@ -297,7 +336,7 @@ function displayExpenses(expenses, updateSummary = true) {
 
             <div class="expense-item-right">
                 <strong>
-                    ₹${Number(expense.amount || 0).toFixed(2)}
+                    ${formatCurrency(expense.amount)}
                 </strong>
 
                 <div class="expense-actions">
@@ -334,7 +373,7 @@ function displayExpenses(expenses, updateSummary = true) {
         const totalElement = document.getElementById("totalExpenses");
         const countElement = document.getElementById("expenseCount");
 
-        if (totalElement) totalElement.textContent = `₹${total.toFixed(2)}`;
+        if (totalElement) totalElement.textContent = formatCurrency(total);
         if (countElement) countElement.textContent = expenses.length;
     }
 }
@@ -844,7 +883,7 @@ function displayRecentTransactions(expenses) {
     tbody.innerHTML = recent.map(expense => `
         <tr>
             <td>${escapeHtml(expense.category || "Other")}</td>
-            <td>₹${Number(expense.amount || 0).toFixed(2)}</td>
+            <td>${formatCurrency(expense.amount)}</td>
             <td>${escapeHtml(expense.payment_method || "N/A")}</td>
             <td>${escapeHtml(formatExpenseDate(expense.date))}</td>
             <td>${escapeHtml(expense.description || "No description")}</td>

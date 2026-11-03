@@ -5,7 +5,9 @@ const {
     signup,
     login,
     getProfile,
-    updateProfile
+    updateProfile,
+    getSettings,
+    updateSettings
 } = require("../controllers/authController");
 
 
@@ -25,5 +27,9 @@ router.get("/protected", authMiddleware, (req, res) => {
         user: req.user
     });
 });
+
+router.get("/settings", authMiddleware, getSettings);
+
+router.put("/settings", authMiddleware, updateSettings);
 
 module.exports = router;

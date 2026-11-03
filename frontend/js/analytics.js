@@ -1,5 +1,45 @@
 const token = localStorage.getItem("token");
 
+// =========================================
+// CURRENCY PREFERENCE
+// =========================================
+
+let selectedCurrency = "INR";
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: selectedCurrency
+    }).format(Number(amount) || 0);
+}
+
+async function loadCurrencyPreference() {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/auth/settings",
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load currency settings");
+        }
+
+        const data = await response.json();
+
+        selectedCurrency =
+            data.currency ||
+            data.settings?.currency ||
+            "INR";
+
+    } catch (error) {
+        console.error("Currency loading error:", error);
+    }
+}
 
 // Protect page
 if (!token) {
@@ -155,7 +195,7 @@ function calculateSummary(expenses) {
 
 
     document.getElementById("analyticsTotal").textContent =
-        `₹${total.toFixed(2)}`;
+        formatCurrency(total);
 
 
     document.getElementById("analyticsCount").textContent =
@@ -163,7 +203,7 @@ function calculateSummary(expenses) {
 
 
     document.getElementById("analyticsAverage").textContent =
-        `₹${average.toFixed(2)}`;
+        formatCurrency(average);
 
 }
 
@@ -369,7 +409,7 @@ function createMonthlyChart(expenses) {
                 y: {
                     beginAtZero: true,
                     ticks: {
-                        callback: value => "₹" + value
+                        callback: value => formatCurrency(value)
                     }
                 }
             },
@@ -449,7 +489,7 @@ function createCategorySummary(expenses) {
                 <strong>${escapeHtml(category)}</strong>
 
                 <span>
-                    ₹${amount.toFixed(2)}
+                   ${formatCurrency(amount)}
                 </span>
 
             </div>
@@ -533,9 +573,11 @@ if (logoutButton) {
 //loadAnalytics();
 
 // Start Analytics after the page is ready
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     console.log("Analytics page loaded!");
 
-    loadAnalyticsUser();
-    loadAnalytics();
+    await loadCurrencyPreference();
+
+    await loadAnalyticsUser();
+    await loadAnalytics();
 });
